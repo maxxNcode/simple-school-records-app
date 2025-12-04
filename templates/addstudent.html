@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student - School V1.0</title>
+    <!-- Bootstrap CSS -->
+    <link href="/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .nav-link.active { background-color: #e0e7ff; color: #4f46e5 !important; }
+        .camera-container { width: 176px; height: 176px; }
+        .photo-frame { width: 176px; height: 176px; }
+        .form-control:focus, .form-select:focus {
+            border-color: #86b7fe;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+        
+        /* Custom button styles */
+        .btn-custom {
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border: none;
+        }
+        
+        .btn-custom:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        
+        .btn-snap {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+        
+        .btn-save {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-light min-vh-100 d-flex flex-column">
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm flex-shrink-0">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold fs-5 text-dark" href="#">School V1.0</a>
+            <div class="d-flex">
+                <a href="checkattendance.html" class="btn btn-nav-custom px-3 py-2 mx-1" style="background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); color: #333; border: none; border-radius: 12px; font-weight: 600;">Check</a>
+                <a href="addstudent.html" class="btn btn-nav-custom px-3 py-2 mx-1" style="background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%); color: #333; border: none; border-radius: 12px; font-weight: 600;">Add Student</a>
+                <a href="index.html" class="btn btn-nav-custom px-3 py-2 mx-1" style="background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%); color: #333; border: none; border-radius: 12px; font-weight: 600;">Records</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow-1 p-4">
+        <div class="container-fluid h-100">
+            <div class="row g-4 h-100">
+                
+                <!-- Left Column: Input & Camera -->
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h2 class="h5 fw-semibold text-dark mb-4">Student Information</h2>
+
+                            <!-- Camera Preview -->
+                            <div class="camera-container bg-dark rounded mb-4 d-flex align-items-center justify-content-center mx-auto position-relative overflow-hidden">
+                                <video id="cameraPreview" class="w-100 h-100 object-fit-cover" autoplay playsinline></video>
+                            </div>
+
+                            <!-- Form Inputs -->
+                            <div class="flex-grow-1">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold text-uppercase small text-muted mb-1">ID Number</label>
+                                    <input type="text" id="input-id" placeholder="Enter ID Number" class="form-control">
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold text-uppercase small text-muted mb-1">Last Name</label>
+                                        <input type="text" id="input-last" placeholder="Enter Last Name" class="form-control">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label fw-bold text-uppercase small text-muted mb-1">First Name</label>
+                                        <input type="text" id="input-first" placeholder="Enter First Name" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold text-uppercase small text-muted mb-1">Course</label>
+                                    <select id="input-course" class="form-select">
+                                        <option value="">Select a course</option>
+                                        <option value="BS in Accountancy">BS in Accountancy</option>
+                                        <option value="BS in Business Administration">BS in Business Administration</option>
+                                        <option value="BS in Computer Science">BS in Computer Science</option>
+                                        <option value="BS in Information Technology">BS in Information Technology</option>
+                                        <option value="BS in Computer Engineering">BS in Computer Engineering</option>
+                                        <option value="BS in Civil Engineering">BS in Civil Engineering</option>
+                                        <option value="BS in Electrical Engineering">BS in Electrical Engineering</option>
+                                        <option value="BS in Mechanical Engineering">BS in Mechanical Engineering</option>
+                                        <option value="BS in Industrial Engineering">BS in Industrial Engineering</option>
+                                        <option value="BS in Criminology">BS in Criminology</option>
+                                        <option value="BS in Hospitality Management">BS in Hospitality Management</option>
+                                        <option value="BS in Nursing">BS in Nursing</option>
+                                        <option value="Bachelor of Elementary Education">Bachelor of Elementary Education</option>
+                                        <option value="Bachelor of Secondary Education">Bachelor of Secondary Education</option>
+                                        <option value="AB Political Science">AB Political Science</option>
+                                        <option value="AB English">AB English</option>
+                                        <option value="BS in Customs Administration">BS in Customs Administration</option>
+                                        <option value="BS in Psychology">BS in Psychology</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold text-uppercase small text-muted mb-1">Level</label>
+                                    <select id="input-level" class="form-select">
+                                        <option value="">Select a level</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4</option>
+                                        <option value="5">5</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Snap Button -->
+                            <div class="mt-3 d-flex justify-content-end">
+                                <button onclick="captureImage()" class="btn btn-custom btn-snap px-4 py-2">
+                                    SNAP
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Verification -->
+                <div class="col-lg-6">
+                    <div class="card h-100">
+                        <div class="card-body d-flex flex-column">
+                            <h2 class="h5 fw-semibold text-dark mb-4">Verification</h2>
+
+                            <!-- Photo Result -->
+                            <div class="d-flex justify-content-center mb-4">
+                                <div class="photo-frame bg-light rounded border border-dashed border-secondary d-flex align-items-center justify-content-center position-relative">
+                                    <img id="capturedImage" class="w-100 h-100 object-fit-cover rounded d-none" alt="Captured photo">
+                                    <span id="noImageText" class="position-absolute bottom-0 start-0 ms-2 mb-1 text-muted small">No snaps yet</span>
+                                </div>
+                            </div>
+
+                            <!-- Read Only Table/Form -->
+                            <div class="flex-grow-1 bg-light p-3 rounded border">
+                                <table class="table table-borderless mb-0">
+                                    <tbody>
+                                        <tr>
+                                            <td class="text-uppercase small fw-bold text-muted w-25 pb-3 pt-2 bg-white">ID Number</td>
+                                            <td class="pb-3 pt-2 bg-white" id="display-id"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-uppercase small fw-bold text-muted w-25 pb-3 pt-3 bg-white">Last Name</td>
+                                            <td class="pb-3 pt-3 bg-white" id="display-last"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-uppercase small fw-bold text-muted w-25 pb-3 pt-3 bg-white">First Name</td>
+                                            <td class="pb-3 pt-3 bg-white" id="display-first"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-uppercase small fw-bold text-muted w-25 pb-3 pt-3 bg-white">Course</td>
+                                            <td class="pb-3 pt-3 bg-white" id="display-course"></td>
+                                        </tr>
+                                        <tr>
+                                            <td class="text-uppercase small fw-bold text-muted w-25 pb-3 pt-3 bg-white">Level</td>
+                                            <td class="pb-3 pt-3 bg-white" id="display-level"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Save Button -->
+                            <div class="mt-4 d-flex justify-content-end">
+                                <button onclick="saveStudent()" class="btn btn-custom btn-save px-4 py-2">
+                                    SAVE
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-top py-3 mt-auto">
+        <div class="container-fluid">
+            <p class="text-center text-muted small mb-0">© MARK FROILAN L. LENDIO, 2025</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="/bootstrap.bundle.min.js"></script>
+    <script>
+        // Camera functionality
+        let stream = null;
+        const cameraPreview = document.getElementById('cameraPreview');
+        const capturedImage = document.getElementById('capturedImage');
+        const noImageText = document.getElementById('noImageText');
+        let capturedImageData = null;
+        
+        // Access the camera
+        async function startCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        width: { ideal: 400 },
+                        height: { ideal: 400 }
+                    }, 
+                    audio: false 
+                });
+                cameraPreview.srcObject = stream;
+            } catch (err) {
+                console.error("Error accessing camera: ", err);
+                alert("Could not access the camera. Please check permissions.");
+            }
+        }
+        
+        // Start camera when page loads
+        window.addEventListener('DOMContentLoaded', startCamera);
+        
+        // Capture image from camera
+        function captureImage() {
+            const canvas = document.createElement('canvas');
+            canvas.width = cameraPreview.videoWidth;
+            canvas.height = cameraPreview.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(cameraPreview, 0, 0, canvas.width, canvas.height);
+            
+            // Convert to data URL
+            capturedImageData = canvas.toDataURL('image/jpeg');
+            
+            // Display captured image
+            capturedImage.src = capturedImageData;
+            capturedImage.classList.remove('d-none');
+            noImageText.classList.add('d-none');
+            
+            // Update display table with form data
+            updateDisplayTable();
+        }
+        
+        // Update display table when SNAP is clicked
+        function updateDisplayTable() {
+            // Get values
+            const id = document.getElementById('input-id').value;
+            const last = document.getElementById('input-last').value;
+            const first = document.getElementById('input-first').value;
+            const course = document.getElementById('input-course').value;
+            const level = document.getElementById('input-level').value;
+
+            // Set values (show empty if no value)
+            document.getElementById('display-id').innerText = id || '';
+            document.getElementById('display-last').innerText = last || '';
+            document.getElementById('display-first').innerText = first || '';
+            document.getElementById('display-course').innerText = course || '';
+            document.getElementById('display-level').innerText = level || '';
+        }
+        
+        // Function to send data to backend
+        async function saveStudent() {
+            // Get values
+            const id = document.getElementById('input-id').value;
+            const last = document.getElementById('input-last').value;
+            const first = document.getElementById('input-first').value;
+            const course = document.getElementById('input-course').value;
+            const level = document.getElementById('input-level').value;
+            
+            // Validate required fields
+            if (!id || !last || !first || !course || !level) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Validate that an image was captured
+            if (!capturedImageData) {
+                alert('Please capture an image first');
+                return;
+            }
+
+            // Generate image filename
+            const imageFilename = `img_${id}_${Date.now()}.jpg`;
+
+            // Send data to backend
+            try {
+                const response = await fetch('/api/students', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        idno: id,
+                        lastname: last,
+                        firstname: first,
+                        course: course,
+                        level: level,
+                        image: imageFilename,
+                        imageData: capturedImageData
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    alert('Student saved successfully!');
+                    // Reset form
+                    document.getElementById('input-id').value = '';
+                    document.getElementById('input-last').value = '';
+                    document.getElementById('input-first').value = '';
+                    document.getElementById('input-course').value = '';
+                    document.getElementById('input-level').value = '';
+                    // Reset image
+                    capturedImage.classList.add('d-none');
+                    noImageText.classList.remove('d-none');
+                    capturedImageData = null;
+                } else {
+                    alert('Error: ' + result.error);
+                }
+            } catch (err) {
+                console.error('Error saving student:', err);
+                alert('Error saving student. Please try again.');
+            }
+        }
+    </script>
+</body>
+</html>
